@@ -4,7 +4,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../data/network_probe.dart';
 import '../../data/onboarding_store.dart';
-import '../../platform/box.dart';
+import '../../platform/box_for_platform.dart';
 import '../../theme/nocturne.dart';
 import '../../widgets/chip_row.dart';
 import '../../widgets/focusable.dart';
@@ -571,7 +571,7 @@ class _Network extends StatelessWidget {
                   label: 'Підключити Wi-Fi',
                   primary: true,
                   autofocus: true,
-                  onSelect: const Box().wifi,
+                  onSelect: platformBox.wifi,
                 ),
                 SizedBox(width: context.px(14)),
                 _Action(label: 'Перевірити ще раз', onSelect: cubit.runProbe),

@@ -2,10 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:launcher/features/storage/file_browser_screen.dart';
+import 'package:launcher/platform/absent_box.dart';
+import 'package:launcher/platform/android_box.dart';
 import 'package:launcher/platform/box.dart';
+import 'package:launcher/platform/box_for_platform.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  // These run on the host, where the platform half is the absent one. They are
+  // about the Android channel, so they ask for it by name rather than relying
+  // on where the test happens to be running.
+  setUpAll(() => platformBox = const AndroidBox());
+  tearDownAll(() => platformBox = const AbsentBox());
 
   group('what a file is', () {
     BoxFile named(String name) => BoxFile(

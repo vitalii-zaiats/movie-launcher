@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/settings_store.dart';
 import '../../platform/box.dart';
+import '../../platform/box_for_platform.dart';
 import '../../theme/nocturne.dart';
 import '../../widgets/chip_row.dart';
 
@@ -20,7 +21,7 @@ class ScreenSection extends StatefulWidget {
 }
 
 class _ScreenSectionState extends State<ScreenSection> {
-  static const _box = Box();
+  final _box = platformBox;
 
   late Future<DisplayInfo?> _info = _box.display();
 

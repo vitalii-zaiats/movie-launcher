@@ -96,6 +96,29 @@ the code.
 - **Channel artwork is served over plain http.** Cleartext is already on for
   IPTV streams, so it loads; worth knowing before that setting is questioned.
 
+## The platform seam
+
+- **`Box` is an interface, and it is the whole platform surface.** 23 methods,
+  one file. `AndroidBox` answers them through the method channel; `AbsentBox`
+  answers empty or `false` for a machine that has no launcher half. Which one
+  is used is decided once, in `box_for_platform.dart`.
+- **Three quarters of the app never touches it.** Home, catalogue, details,
+  player, TV, playlists, search and cameras know nothing about Android — 4,255
+  lines out of 16,878 sit in files that import `Box`, and they are the apps
+  row, the installer, storage, HDMI modes and the HOME handler.
+- **Absence needs no error path.** The screens already hide what has nothing in
+  it: no installed apps means no apps row, no volumes means no storage tab. So
+  `AbsentBox` returns nothing rather than throwing, and a Raspberry Pi build
+  simply does not grow the parts that belong to a set-top box.
+- **`platformBox` is settable, and tests use that.** They run on the host,
+  where the platform half is the absent one, so a test exercising the Android
+  channel says `platformBox = const AndroidBox()` rather than depending on
+  where it happens to be running.
+- **What still blocks Linux is the player, not the seam.** `video_player`
+  supports `android ios macos web` and no Linux; a Raspberry Pi build needs a
+  second playback implementation behind its own interface — `media_kit` is the
+  obvious one.
+
 ## DNS over HTTPS
 
 - **Off by default, because it breaks ashdi.** Resolving elsewhere and opening

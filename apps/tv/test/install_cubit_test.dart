@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:fdroid/fdroid.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:launcher/platform/absent_box.dart';
+import 'package:launcher/platform/android_box.dart';
+import 'package:launcher/platform/box_for_platform.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
 import 'package:launcher/data/apk_downloader.dart';
@@ -12,6 +15,9 @@ import 'support/fake_fdroid.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() => platformBox = const AndroidBox());
+  tearDownAll(() => platformBox = const AbsentBox());
 
   const channel = MethodChannel('tv.kinostrain/launcher');
 

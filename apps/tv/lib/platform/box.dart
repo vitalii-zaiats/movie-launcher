@@ -251,227 +251,87 @@ class LinkChanged extends BoxEvent {
   bool get isOffline => link == 'none';
 }
 
-/// The Android half of the launcher, as seen from Dart.
-class Box {
-  const Box();
-
-  static const _calls = MethodChannel('tv.kinostrain/launcher');
-  static const _events = EventChannel('tv.kinostrain/launcher/events');
-
+/// Everything the launcher needs from the machine it runs on.
+///
+/// One seam, and the same idea as the transports in the packages: the screens
+/// talk to this, and which platform is underneath is chosen once. Three
+/// quarters of the app never touches it — home, catalogue, player, TV and
+/// search know nothing about Android — and what does touch it is the part that
+/// only exists on a set-top box.
+///
+/// A platform that cannot do something answers empty or `false` rather than
+/// throwing. The interface has no way to say "not here", and it does not need
+/// one: a list of installed apps that comes back empty hides its own row, and
+/// a section with nothing in it hides its own tab. Absence is already how this
+/// app expresses absence.
+abstract interface class Box {
   /// Everything with a way in, by label, this launcher excepted.
-  Future<List<InstalledApp>> apps() async {
-    final raw = await _calls.invokeListMethod<Object?>('apps') ?? const [];
-    return [
-      for (final entry in raw)
-        if (entry is Map)
-          InstalledApp(
-            package: entry['package']! as String,
-            label: entry['label']! as String,
-            leanback: entry['leanback'] as bool? ?? false,
-          ),
-    ];
-  }
+  Future<List<InstalledApp>> apps();
 
   /// One app's banner or icon. `null` when it has neither.
-  Future<AppArt?> art(String package) async {
-    final raw = await _calls.invokeMapMethod<String, Object?>('art', package);
-    final bytes = raw?['bytes'];
-    if (bytes is! Uint8List) return null;
-    return AppArt(bytes: bytes, banner: raw?['banner'] as bool? ?? false);
-  }
+  Future<AppArt?> art(String package);
 
   /// Starts an app. `false` when there was nothing to start.
-  Future<bool> launch(String package) async =>
-      await _calls.invokeMethod<bool>('launch', package) ?? false;
+  Future<bool> launch(String package);
 
-  /// Opens the box's own settings — inputs, network, storage.
-  Future<bool> settings() async =>
-      await _calls.invokeMethod<bool>('settings') ?? false;
+  /// Opens the machine's own settings.
+  Future<bool> settings();
 
-  /// The volumes this box can write to, with how full each one is.
-  Future<List<StorageVolume>> storage() async {
-    final raw = await _calls.invokeListMethod<Object?>('storage') ?? const [];
-    return [
-      for (final entry in raw)
-        if (entry is Map)
-          StorageVolume(
-            label: entry['label']! as String,
-            path: entry['path']! as String,
-            root: entry['root'] as String? ?? entry['path']! as String,
-            removable: entry['removable'] as bool? ?? false,
-            totalBytes: entry['total'] as int? ?? 0,
-            freeBytes: entry['free'] as int? ?? 0,
-          ),
-    ];
-  }
+  /// The volumes this machine can write to, with how full each one is.
+  Future<List<StorageVolume>> storage();
 
   /// Opens the system's Wi-Fi picker.
-  ///
-  /// Not a list this app draws: since Android 10 a third-party app cannot join
-  /// the *system* to a network, so a self-drawn list would be one nothing on
-  /// it works from. On Android 10 and up this slides a panel over the app; on
-  /// a box without one it falls back to the Wi-Fi settings screen.
-  Future<bool> wifi() async => await _calls.invokeMethod<bool>('wifi') ?? false;
+  Future<bool> wifi();
 
-  /// The processor architectures this box runs, best first.
-  ///
-  /// F-Droid builds an APK per architecture, so this is what decides which
-  /// download is the right one. An empty list means the box did not say, and
-  /// the caller should not guess.
-  Future<List<String>> abis() async =>
-      await _calls.invokeListMethod<String>('abis') ?? const [];
+  /// The processor architectures this machine runs, best first.
+  Future<List<String>> abis();
 
-  /// The directory a download may land in — inside the app's own cache.
-  Future<String> stagingDir() async =>
-      await _calls.invokeMethod<String>('stagingDir') ?? '';
+  /// A directory a download may land in.
+  Future<String> stagingDir();
 
   /// Whether the owner has allowed this launcher to offer apps for install.
-  Future<bool> canInstall() async =>
-      await _calls.invokeMethod<bool>('canInstall') ?? false;
+  Future<bool> canInstall();
 
   /// Opens the settings screen that grants it.
-  Future<bool> requestInstall() async =>
-      await _calls.invokeMethod<bool>('requestInstall') ?? false;
+  Future<bool> requestInstall();
 
-  /// Hands a downloaded APK to the system installer, which asks the owner.
-  ///
-  /// Not a silent install — that needs Device Owner, and a factory-fresh box
-  /// to set it on. The confirmation is the point.
-  Future<bool> install(String path) async =>
-      await _calls.invokeMethod<bool>('install', path) ?? false;
+  /// Hands a downloaded package to the system installer.
+  Future<bool> install(String path);
 
   /// Throws away everything staged for install.
-  Future<void> clearStaging() => _calls.invokeMethod<bool>('clearStaging');
+  Future<void> clearStaging();
 
   /// Whether this app may read the drives.
-  ///
-  /// From Android 11 this is *All files access*, which has no dialog — only a
-  /// settings screen. [requestReadFiles] opens it.
-  Future<bool> canReadFiles() async =>
-      await _calls.invokeMethod<bool>('canReadFiles') ?? false;
+  Future<bool> canReadFiles();
 
-  Future<bool> requestReadFiles() async =>
-      await _calls.invokeMethod<bool>('requestReadFiles') ?? false;
+  Future<bool> requestReadFiles();
 
-  /// The drives, each at its own root — where browsing starts.
-  Future<List<BoxRoot>> roots() async {
-    final raw = await _calls.invokeListMethod<Object?>('roots') ?? const [];
-    return [
-      for (final entry in raw)
-        if (entry is Map)
-          BoxRoot(
-            label: entry['label']! as String,
-            path: entry['path']! as String,
-            removable: entry['removable'] as bool? ?? false,
-          ),
-    ];
-  }
+  /// The drives, each at its own root.
+  Future<List<BoxRoot>> roots();
 
-  /// One directory, folders first and then by name — sorted on the Android
-  /// side, where the names actually live.
-  Future<List<BoxFile>> listDir(String path) async {
-    final raw =
-        await _calls.invokeListMethod<Object?>('listDir', path) ?? const [];
-    return [
-      for (final entry in raw)
-        if (entry is Map)
-          BoxFile(
-            name: entry['name']! as String,
-            path: entry['path']! as String,
-            isDirectory: entry['dir'] as bool? ?? false,
-            bytes: entry['size'] as int? ?? 0,
-            modified: DateTime.fromMillisecondsSinceEpoch(
-              entry['modified'] as int? ?? 0,
-            ),
-          ),
-    ];
-  }
+  /// One directory, folders first and then by name.
+  Future<List<BoxFile>> listDir(String path);
 
-  /// Hands a file to whatever on the box claims to open its kind.
-  Future<bool> openFile(String path) async =>
-      await _calls.invokeMethod<bool>('openFile', path) ?? false;
+  /// Hands a file to whatever claims to open its kind.
+  Future<bool> openFile(String path);
 
-  /// What the panel is running at. `null` when the box did not say.
-  Future<DisplayInfo?> display() async {
-    final raw = await _calls.invokeMapMethod<String, Object?>('screen');
-    if (raw == null || raw.isEmpty) return null;
-
-    return DisplayInfo(
-      modeWidth: raw['modeWidth'] as int? ?? 0,
-      modeHeight: raw['modeHeight'] as int? ?? 0,
-      refreshRate: (raw['refreshRate'] as num?)?.toDouble() ?? 0,
-      surfaceWidth: raw['surfaceWidth'] as int? ?? 0,
-      surfaceHeight: raw['surfaceHeight'] as int? ?? 0,
-      densityDpi: raw['densityDpi'] as int? ?? 0,
-      density: (raw['density'] as num?)?.toDouble() ?? 0,
-      preferredModeId: raw['preferredModeId'] as int? ?? 0,
-      modes: [
-        for (final entry in raw['modes'] as List? ?? const [])
-          if (entry is Map)
-            DisplayMode(
-              id: entry['id'] as int? ?? 0,
-              width: entry['width'] as int? ?? 0,
-              height: entry['height'] as int? ?? 0,
-              refreshRate: (entry['refreshRate'] as num?)?.toDouble() ?? 0,
-              active: entry['active'] as bool? ?? false,
-            ),
-      ],
-    );
-  }
-
-  /// Asks the system for a display mode. `0` hands the choice back.
-  ///
-  /// A request, not a command — the documented, permission-free way to change
-  /// what the box outputs, and the system is free to refuse it.
-  Future<bool> preferMode(int modeId) async =>
-      await _calls.invokeMethod<bool>('preferMode', modeId) ?? false;
-
-  /// Opens an app's page in the box's store.
-  ///
-  /// For apps this launcher cannot fetch itself — Steam Link is on Play and
-  /// nowhere else, so the F-Droid path is no help there.
-  Future<bool> store(String package) async =>
-      await _calls.invokeMethod<bool>('store', package) ?? false;
+  /// Opens an app's page in whatever store there is.
+  Future<bool> store(String package);
 
   /// Opens a page full screen, in a window of its own.
-  ///
-  /// Not a WebView inside the Flutter tree: embedded as a platform view, the
-  /// arrow keys never reach the page — Flutter's focus traversal takes them
-  /// first and walks the widget tree instead. Its own activity gets the key
-  /// events the way a browser does, so the page's own navigation works and a
-  /// gamepad reaches it.
-  ///
-  /// [agent] is what the page is told it is talking to. The sites worth opening
-  /// this way refuse anything that looks like a television.
-  Future<bool> openWeb(String url, {String? agent}) async =>
-      await _calls.invokeMethod<bool>('openWeb', {
-        'url': url,
-        'agent': agent,
-      }) ??
-      false;
+  Future<bool> openWeb(String url, {String? agent});
+
+  /// What the panel is running at. `null` when the machine did not say.
+  Future<DisplayInfo?> display();
+
+  /// Asks the system for a display mode. `0` hands the choice back.
+  Future<bool> preferMode(int modeId);
 
   /// Holds the lock that lets broadcast datagrams reach this app.
-  ///
-  /// Only for the length of a scan. Without it discovery is silent on Wi-Fi and
-  /// works over Ethernet — a difference that reads as a protocol bug.
-  Future<bool> holdMulticast() async =>
-      await _calls.invokeMethod<bool>('holdMulticast') ?? false;
+  Future<bool> holdMulticast();
 
-  Future<bool> releaseMulticast() async =>
-      await _calls.invokeMethod<bool>('releaseMulticast') ?? false;
+  Future<bool> releaseMulticast();
 
-  /// HOME presses, package changes and network changes, as one stream.
-  Stream<BoxEvent> events() => _events
-      .receiveBroadcastStream()
-      .map<BoxEvent?>((raw) {
-        if (raw is! Map) return null;
-        return switch (raw['kind']) {
-          'home' => const HomePressed(),
-          'packages' => const PackagesChanged(),
-          'link' => LinkChanged(raw['link'] as String? ?? 'none'),
-          _ => null,
-        };
-      })
-      .where((event) => event != null)
-      .cast<BoxEvent>();
+  /// What the machine says without being asked. Never closes.
+  Stream<BoxEvent> events();
 }

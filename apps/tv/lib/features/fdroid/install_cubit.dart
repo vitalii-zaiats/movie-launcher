@@ -6,6 +6,7 @@ import 'package:fdroid/fdroid.dart';
 
 import '../../data/apk_downloader.dart';
 import '../../platform/box.dart';
+import '../../platform/box_for_platform.dart';
 
 /// Where one app's install has got to.
 enum InstallPhase {
@@ -90,13 +91,9 @@ class InstallState extends Equatable {
 /// is asked — this launcher never installs anything by itself, and the screen
 /// says so.
 class InstallCubit extends Cubit<InstallState> {
-  InstallCubit(
-    this._client,
-    this._downloader,
-    this.app, {
-    Box box = const Box(),
-  }) : _box = box,
-       super(const InstallState());
+  InstallCubit(this._client, this._downloader, this.app, {Box? box})
+    : _box = box ?? platformBox,
+      super(const InstallState());
 
   final FdroidClient _client;
   final ApkDownloader _downloader;

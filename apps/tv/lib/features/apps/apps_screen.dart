@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/pinned_apps_store.dart';
 import '../../platform/box.dart';
+import '../../platform/box_for_platform.dart';
 import '../../theme/nocturne.dart';
 import '../../widgets/focusable.dart';
 import '../../widgets/status_views.dart';
@@ -25,7 +26,7 @@ class AppsScreen extends StatefulWidget {
 }
 
 class _AppsScreenState extends State<AppsScreen> {
-  static const _box = Box();
+  final _box = platformBox;
 
   late Future<List<InstalledApp>> _apps = _box.apps();
 
@@ -86,7 +87,7 @@ class _AppsScreenState extends State<AppsScreen> {
                   },
                 ),
               ),
-              const _Actions(box: _box),
+              _Actions(box: _box),
               SizedBox(height: context.px(14)),
               Text(
                 'OK відкрити  ·  ⏯ закріпити на головній  ·  ⌫ назад',
@@ -114,7 +115,7 @@ class _AppTile extends StatefulWidget {
 }
 
 class _AppTileState extends State<_AppTile> {
-  static const _box = Box();
+  final _box = platformBox;
 
   Uint8List? _art;
   bool _banner = false;

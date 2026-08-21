@@ -10,7 +10,7 @@ import '../../data/onboarding_store.dart';
 import '../../data/settings_store.dart';
 import '../../data/steam_store.dart';
 import '../../data/sweet_tv_store.dart';
-import '../../platform/box.dart';
+import '../../platform/box_for_platform.dart';
 import '../../theme/nocturne.dart';
 import '../../widgets/chip_row.dart';
 import '../../widgets/focusable.dart';
@@ -605,8 +605,6 @@ class _Idle extends StatelessWidget {
 class _System extends StatelessWidget {
   const _System();
 
-  static const _box = Box();
-
   @override
   Widget build(BuildContext context) {
     return _Section(
@@ -615,7 +613,10 @@ class _System extends StatelessWidget {
       child: TvChipRow(
         itemCount: 3,
         builder: (context, index) => switch (index) {
-          0 => TvChip(label: 'Налаштування боксу', onSelect: _box.settings),
+          0 => TvChip(
+            label: 'Налаштування боксу',
+            onSelect: platformBox.settings,
+          ),
           // Re-runs the wizard and nothing more — history, lists and colours
           // stay. The next chip is the one that erases.
           1 => TvChip(

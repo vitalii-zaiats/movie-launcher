@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/labels.dart';
 import '../../platform/box.dart';
+import '../../platform/box_for_platform.dart';
 import '../../theme/nocturne.dart';
 import '../../widgets/focusable.dart';
 import '../../widgets/status_views.dart';
@@ -31,7 +32,7 @@ class FileBrowserScreen extends StatefulWidget {
 }
 
 class _FileBrowserScreenState extends State<FileBrowserScreen> {
-  static const _box = Box();
+  final _box = platformBox;
 
   late final List<String> _stack = [widget.root];
 
@@ -230,7 +231,7 @@ class _Permission extends StatelessWidget {
               icon: Icons.lock_open,
               autofocus: true,
               onSelect: () async {
-                await const Box().requestReadFiles();
+                await platformBox.requestReadFiles();
                 onDone();
               },
             ),

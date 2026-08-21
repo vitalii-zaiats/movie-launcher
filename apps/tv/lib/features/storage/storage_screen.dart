@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../core/labels.dart';
 import '../../data/ftp_service.dart';
 import '../../platform/box.dart';
+import '../../platform/box_for_platform.dart';
 import '../../theme/nocturne.dart';
 import '../../widgets/chip_row.dart';
 import '../../widgets/focusable.dart';
@@ -29,7 +30,7 @@ class StorageScreen extends StatefulWidget {
 }
 
 class _StorageScreenState extends State<StorageScreen> {
-  static const _box = Box();
+  final _box = platformBox;
 
   late Future<List<StorageVolume>> _volumes = _box.storage();
 

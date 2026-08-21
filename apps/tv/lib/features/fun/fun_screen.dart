@@ -4,7 +4,7 @@ import 'package:steam_discovery/steam_discovery.dart';
 
 import '../../data/steam_scanner.dart';
 import '../../data/steam_store.dart';
-import '../../platform/box.dart';
+import '../../platform/box_for_platform.dart';
 import '../../theme/nocturne.dart';
 import '../../widgets/focusable.dart';
 
@@ -28,7 +28,7 @@ class FunScreen extends StatefulWidget {
 }
 
 class _FunScreenState extends State<FunScreen> {
-  static const _box = Box();
+  final _box = platformBox;
 
   List<SteamHost> _hosts = const [];
   var _scanning = false;

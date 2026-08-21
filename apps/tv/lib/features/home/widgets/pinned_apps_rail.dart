@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/pinned_apps_store.dart';
 import '../../../platform/box.dart';
+import '../../../platform/box_for_platform.dart';
 import '../../../theme/nocturne.dart';
 import '../../../widgets/focusable.dart';
 
@@ -22,7 +23,7 @@ class PinnedAppsRail extends StatefulWidget {
 }
 
 class _PinnedAppsRailState extends State<PinnedAppsRail> {
-  static const _box = Box();
+  final _box = platformBox;
 
   late final Future<List<InstalledApp>> _installed = _box.apps();
 
@@ -105,7 +106,7 @@ class _PinnedTile extends StatefulWidget {
 }
 
 class _PinnedTileState extends State<_PinnedTile> {
-  static const _box = Box();
+  final _box = platformBox;
 
   Uint8List? _art;
   bool _banner = false;

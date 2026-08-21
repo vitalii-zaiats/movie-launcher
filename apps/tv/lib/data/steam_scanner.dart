@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:steam_discovery/steam_discovery.dart';
 
 import '../platform/box.dart';
+import '../platform/box_for_platform.dart';
 
 /// Looks for Steam machines on the local network.
 ///
@@ -12,7 +13,7 @@ import '../platform/box.dart';
 /// is specific to a television box: a multicast lock, without which Android
 /// drops the very broadcast being waited for.
 class SteamScanner {
-  SteamScanner({required this.clientId, Box box = const Box()}) : _box = box;
+  SteamScanner({required this.clientId, Box? box}) : _box = box ?? platformBox;
 
   final int clientId;
   final Box _box;

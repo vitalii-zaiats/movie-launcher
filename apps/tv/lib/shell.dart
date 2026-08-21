@@ -12,6 +12,7 @@ import 'features/home/home_cubit.dart';
 import 'features/home/home_screen.dart';
 import 'features/home/home_state.dart';
 import 'platform/box.dart';
+import 'platform/box_for_platform.dart';
 
 /// What the box shows when it has nothing else to show.
 ///
@@ -26,7 +27,7 @@ class LauncherShell extends StatefulWidget {
 }
 
 class _LauncherShellState extends State<LauncherShell> {
-  static const _box = Box();
+  final _box = platformBox;
 
   /// How long the box sits untouched before the launcher gets out of the way,
   /// as chosen in settings. Zero minutes means never.
