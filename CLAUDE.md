@@ -114,6 +114,17 @@ the code.
   where the platform half is the absent one, so a test exercising the Android
   channel says `platformBox = const AndroidBox()` rather than depending on
   where it happens to be running.
+- **The web build starts.** `flutter build web` produces a bundle that mounts
+  and runs — `AbsentBox` hides the launcher parts and the rest comes up. What
+  it does *not* do is work: the catalogue is CORS-pinned to kinostrain.com, and
+  ashdi wants a `Referer` that a browser forbids setting, so resolving a stream
+  client-side is impossible and needs a service rather than a proxy.
+- **`dart:io` compiles for the web as a stub that throws when touched.** So the
+  build succeeds and the app dies on its first frame — a worse failure than not
+  building. `box_for_platform.dart` checks `kIsWeb` before reading `Platform`
+  for exactly this reason, and anything else reaching for `dart:io` (the FTP
+  server, the Steam scan, the APK download, the local file player) throws if a
+  web build reaches it.
 - **What still blocks Linux is the player, not the seam.** `video_player`
   supports `android ios macos web` and no Linux; a Raspberry Pi build needs a
   second playback implementation behind its own interface — `media_kit` is the
