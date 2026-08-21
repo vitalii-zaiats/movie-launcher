@@ -1,0 +1,43 @@
+name: launcher
+description: The home screen of an Android TV box, and the movie app it is made of.
+publish_to: 'none'
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Workspace packages.
+  ashdi_finder: ^0.1.0
+  doh: ^0.1.0
+  steam_discovery: ^0.1.0
+  fdroid: ^0.1.0
+  hls: ^0.1.0
+  ftp_server: ^0.1.0
+  iptv: ^0.1.0
+  kinostrain_api: ^0.1.0
+  kinostrain_api_http: ^0.1.0
+  sweet_tv: ^0.1.0
+
+  bloc: ^9.0.0
+  cached_network_image: ^3.4.0
+  equatable: ^2.0.7
+  flutter_bloc: ^9.0.0
+  http: ^1.2.0
+  qr_flutter: ^4.1.0
+  shared_preferences: ^2.5.0
+  video_player: ^2.9.2
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

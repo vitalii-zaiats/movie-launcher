@@ -1,0 +1,34 @@
+name: mobile
+description: Kinostrain client — browse the catalog, open a title, jump to a player.
+publish_to: 'none'
+version: 1.0.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Workspace packages: resolved from ../../packages, no path: needed.
+  kinostrain_api: ^0.1.0
+  kinostrain_api_http: ^0.1.0
+
+  bloc: ^9.0.0
+  cached_network_image: ^3.4.0
+  cupertino_icons: ^1.0.8
+  equatable: ^2.0.7
+  flutter_bloc: ^9.0.0
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  bloc_test: ^10.0.0
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

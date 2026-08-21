@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ site.Title }}</title>
+    <meta name="description" content="{{ site.Params.description }}" />
+    <meta name="theme-color" content="#161826" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ site.Title }}" />
+    <meta property="og:description" content="{{ site.Params.description }}" />
+
+    {{/* Hugo extended ships libsass, so the stylesheet is compiled here and
+         fingerprinted — the page is static and cacheable forever. */}}
+    {{ $css := resources.Get "scss/main.scss" | css.Sass | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+
+  <body>
+    {{ partial "header.html" . }}
+    <main>{{ block "main" . }}{{ end }}</main>
+    {{ partial "footer.html" . }}
+  </body>
+</html>

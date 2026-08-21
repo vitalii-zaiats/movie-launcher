@@ -1,0 +1,16 @@
+name: kinostrain_api_http
+description: package:http transport for kinostrain_api — the default way to give the client a network stack.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  http: ^1.2.0
+  kinostrain_api: ^0.1.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

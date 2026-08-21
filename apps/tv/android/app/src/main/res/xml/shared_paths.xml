@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What may be handed out through the provider.
+
+     `root-path` looks alarming and is not: the provider is not exported, and a
+     URI only works for the process this app explicitly grants it to, for one
+     file, until that process is done. Without it a film on a USB stick could
+     not be opened at all — a stick mounts at /storage/XXXX-XXXX, which neither
+     external-path nor cache-path covers. -->
+<paths>
+    <cache-path name="apk" path="apk/"/>
+    <external-path name="external" path="."/>
+    <root-path name="root" path="/"/>
+</paths>

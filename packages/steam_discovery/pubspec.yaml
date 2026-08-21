@@ -1,0 +1,17 @@
+name: steam_discovery
+description: Finds Steam hosts on the LAN by their broadcast. Knows nothing about sockets.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.8.0
+
+# Deliberately dependency-free, protobuf included: the two messages involved
+# have nine fields between them, and reading them by hand is smaller than the
+# code generator's output. Sending the datagrams is the caller's job.
+dependencies:
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

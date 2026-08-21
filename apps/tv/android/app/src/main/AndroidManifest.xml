@@ -1,0 +1,137 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Flutter puts this in the debug and profile manifests only, so a release
+         build of an app that talks to a server would ship with no network at
+         all. This one is a catalogue. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- What the corner of the status bar is drawn from: the transport of the
+         default network, and nothing narrower. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- Installing from F-Droid. This does not let the launcher install
+         anything by itself: it lets it *offer* an APK to the system installer,
+         which then asks the owner. Silent installs need Device Owner, which
+         needs a factory-fresh box. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <!-- Browsing the drives. Up to Android 10 the runtime permission is enough;
+         from Android 11 it grants media only, and reading a USB stick means
+         All files access — which the owner turns on in settings, not in a
+         dialog. Declared with maxSdkVersion so newer boxes are not asked for a
+         permission that would do nothing there. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <!-- Finding a Steam machine means listening for its broadcast, and Android
+         drops broadcast and multicast datagrams before an app sees them unless
+         a lock is held. Wired boxes get them anyway, which is what makes the
+         missing lock look like a protocol bug. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+
+    <!-- Android TV. Leanback is `required=false` so this can still be installed
+         on a phone to look at; touchscreen has to be, because a television has
+         none and that feature defaults to required — which alone is enough to
+         hide an app from a television. -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false"/>
+
+    <!-- Public IPTV lists still carry a good share of plain-HTTP streams, and
+         since Android 9 those fail silently with nothing on screen to explain
+         why. The catalogue and everything else this app talks to is HTTPS;
+         this exists for the channels, and `IptvChannel.isCleartext` is what
+         lets the player say so when one of them fails anyway. -->
+    <application
+        android:usesCleartextTraffic="true"
+        android:label="Kinostrain"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/tv_banner"
+        android:theme="@style/LaunchTheme">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/LaunchTheme"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:stateNotNeeded="true"
+            android:resizeableActivity="false">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme"/>
+            <!-- HOME is what makes this a launcher rather than an app that
+                 looks like one: the box offers it as a home screen, and the
+                 HOME button on the remote comes back here.
+
+                 LEANBACK_LAUNCHER earns its place too. Before anybody has
+                 chosen a default there has to be a way to open this from
+                 whatever launcher the box shipped with, and on a television
+                 that category is the only one anything looks in. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- The web pages the launcher can open: cloud gaming, and whatever
+             else has no app. Its own activity rather than a WebView inside
+             Flutter, because embedded as a platform view the arrow keys never
+             reach the page — Flutter's focus traversal takes them first. -->
+        <activity
+            android:name=".WebActivity"
+            android:exported="false"
+            android:theme="@style/NormalTheme"
+            android:hardwareAccelerated="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"/>
+
+        <!-- How a downloaded APK reaches the system installer. A `file://`
+             URI has been refused since Android 7; this hands over a grant to
+             one file instead, and only for as long as the receiving app holds
+             it. The file browser opens files the same way. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="tv.kinostrain.launcher.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_paths"/>
+        </provider>
+
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2"/>
+    </application>
+
+    <!-- Since Android 11 an app sees only the packages it declares an interest
+         in, and "what is installed" is one of this app's screens. These intents
+         are that interest, stated the documented way rather than by asking for
+         QUERY_ALL_PACKAGES, which is a permission app stores rightly ask
+         questions about.
+
+         The PROCESS_TEXT one is the Flutter engine's, and comes with the
+         template. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

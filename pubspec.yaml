@@ -1,0 +1,26 @@
+name: movies_api_workspace
+description: Monorepo root for the Kinostrain API client and its consumers.
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+# Dart pub workspaces (SDK >= 3.6). Every member package must declare
+# `resolution: workspace` in its own pubspec.yaml. A single `dart pub get`
+# here resolves one shared lockfile for all members.
+workspace:
+  - packages/ashdi_finder
+  - packages/doh
+  - packages/fdroid
+  - packages/ftp_server
+  - packages/hls
+  - packages/iptv
+  - packages/kinostrain_api
+  - packages/kinostrain_api_http
+  - packages/steam_discovery
+  - packages/sweet_tv
+  - apps/mobile
+  - apps/tv
+
+dev_dependencies:
+  lints: ^6.0.0

@@ -1,0 +1,17 @@
+baseURL = 'https://kinostrain.tv/'
+locale = 'uk-ua'
+title = 'Kinostrain — лаунчер для Android TV'
+
+# The page is one screen of content with a download button on it; there are no
+# sections, no taxonomies and no feeds to build.
+disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap', 'section']
+
+[params]
+  description = 'Домашній екран для Android TV, який сам є каталогом фільмів і серіалів. Українською, з пультом, без зайвого.'
+  repo = 'https://github.com/vitalii/movies-api'
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[minify]
+  minifyOutput = true

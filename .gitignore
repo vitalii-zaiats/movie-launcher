@@ -1,0 +1,32 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+pubspec_overrides.yaml
+doc/api/
+
+# Flutter apps (added later under apps/)
+.flutter-plugins
+.flutter-plugins-dependencies
+**/ios/Pods/
+**/android/.gradle/
+**/android/local.properties
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+
+# Android signing — the key and its passwords never go in the repo.
+**/android/key.properties
+**/android/*.jks
+**/android/*.keystore
+
+# Captured traffic. The .har files are somebody's actual browsing session:
+# they carry cookies, an access token and a device id, and they are 37 MB. The
+# documents derived from them — docs/API.md, docs/SWEET_TV.md — hold everything
+# worth keeping, and the fixtures under packages/*/test/ hold the shapes.
+docs/har/

@@ -1,0 +1,16 @@
+name: ftp_server
+description: A small FTP server for handing files to a box over the local network.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.8.0
+
+# Sockets and files come from dart:io; there is no third-party anything here,
+# and the tests drive the real server over a real loopback socket.
+dependencies:
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

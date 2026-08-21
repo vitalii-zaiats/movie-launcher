@@ -1,0 +1,7 @@
+# Hugo build output
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# The APK is a release artifact, not source. Drop it in before deploying.
+/static/downloads/*.apk

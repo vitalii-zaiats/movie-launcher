@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kinostrain">
+  <rect width="64" height="64" rx="12" fill="#161826"/>
+  <rect x="14" y="30" width="36" height="4" rx="2" fill="#9184D9"/>
+  <rect x="14" y="21" width="24" height="4" rx="2" fill="#423A6A"/>
+  <rect x="14" y="39" width="24" height="4" rx="2" fill="#423A6A"/>
+</svg>

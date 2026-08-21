@@ -1,0 +1,373 @@
+// libsass, not dart-sass — Hugo extended ships the former, and it understands
+// @import but not @use.
+@import 'tokens';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: $bg;
+  color: $text;
+  font-family: $font;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  // Hierarchy here is size and space; headings never bolden past 500.
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: $accent-300;
+  text-decoration: none;
+
+  &:hover {
+    color: $accent-200;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+::selection {
+  background: rgba($accent, 0.3);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.rule {
+  @include fading-rule;
+  margin: 0;
+}
+
+.kicker {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: $accent;
+  margin: 0 0 $space-6;
+}
+
+.muted {
+  color: $neutral-500;
+}
+
+.page {
+  @include page;
+}
+
+// One button shape. The primary is an accent outline, never a fill.
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4 $space-8;
+  border: 1px solid $neutral-700;
+  border-radius: $radius;
+  background: transparent;
+  color: $text;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+
+  &:hover {
+    border-color: $accent;
+    background: rgba($accent, 0.1);
+    color: $text;
+  }
+
+  &:active {
+    background: rgba($accent, 0.18);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &--primary {
+    border-color: $accent;
+    color: $accent-200;
+  }
+
+  &--large {
+    padding: $space-6 $space-12;
+    font-size: 19px;
+  }
+}
+
+// ─── header ──────────────────────────────────────────────────────────────
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba($bg, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba($text, 0.06);
+
+  &__inner {
+    @include page;
+    display: flex;
+    align-items: center;
+    gap: $space-8;
+    height: 64px;
+  }
+
+  &__brand {
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: $accent;
+  }
+
+  &__nav {
+    display: flex;
+    gap: $space-8;
+    margin-left: auto;
+    font-size: 15px;
+
+    a {
+      color: $neutral-500;
+
+      &:hover {
+        color: $text;
+      }
+    }
+
+    @include below(680px) {
+      display: none;
+    }
+  }
+}
+
+// ─── hero ────────────────────────────────────────────────────────────────
+
+.hero {
+  padding: $space-24 0 $space-16;
+
+  &__inner {
+    @include page;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: $space-24;
+    align-items: center;
+
+    @include below(900px) {
+      grid-template-columns: 1fr;
+      gap: $space-16;
+    }
+  }
+
+  h1 {
+    font-size: clamp(38px, 5.4vw, 60px);
+    margin-bottom: $space-8;
+  }
+
+  &__lede {
+    font-size: 20px;
+    color: $neutral-400;
+    max-width: 46ch;
+    margin-bottom: $space-12;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-4;
+    align-items: center;
+  }
+
+  &__meta {
+    margin-top: $space-8;
+    font-size: 15px;
+    color: $neutral-600;
+  }
+
+  &__shot {
+    border-radius: $radius;
+    border: 1px solid rgba($text, 0.08);
+    // The design's own trick: dark artwork falls away into the ground.
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+}
+
+// ─── shots ───────────────────────────────────────────────────────────────
+
+.shots {
+  padding: $space-16 0;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: $space-8;
+    margin-top: $space-8;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    border-radius: $radius;
+    border: 1px solid rgba($text, 0.08);
+  }
+
+  figcaption {
+    margin-top: $space-3;
+    font-size: 15px;
+    color: $neutral-600;
+  }
+}
+
+// ─── features ────────────────────────────────────────────────────────────
+
+.features {
+  padding: $space-16 0;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: $space-8;
+    margin-top: $space-12;
+  }
+
+  article {
+    padding: $space-12;
+    background: $surface;
+    border-radius: $radius;
+  }
+
+  h3 {
+    font-size: 21px;
+    margin-bottom: $space-3;
+  }
+
+  p {
+    color: $neutral-400;
+    font-size: 16px;
+  }
+}
+
+// ─── install ─────────────────────────────────────────────────────────────
+
+.install {
+  padding: $space-16 0 $space-24;
+
+  &__steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: $space-12 0 0;
+    display: grid;
+    gap: $space-8;
+  }
+
+  li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: $space-6;
+    align-items: start;
+
+    &::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid $accent-800;
+      border-radius: 50%;
+      color: $accent-300;
+      font-size: 15px;
+    }
+  }
+
+  h3 {
+    font-size: 19px;
+    margin-bottom: $space-2;
+  }
+
+  p {
+    color: $neutral-400;
+    font-size: 16px;
+  }
+
+  code {
+    display: inline-block;
+    margin-top: $space-3;
+    padding: $space-2 $space-4;
+    background: $neutral-900;
+    border-radius: 4px;
+    font-size: 14px;
+    color: $accent-300;
+    word-break: break-all;
+  }
+}
+
+// ─── checksum ────────────────────────────────────────────────────────────
+
+.checksum {
+  margin-top: $space-12;
+  padding: $space-8;
+  border: 1px solid $neutral-800;
+  border-radius: $radius;
+
+  dt {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $neutral-600;
+  }
+
+  dd {
+    margin: $space-2 0 $space-6;
+    font-size: 14px;
+    color: $neutral-300;
+    word-break: break-all;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ─── footer ──────────────────────────────────────────────────────────────
+
+.site-footer {
+  padding: $space-12 0 $space-16;
+  border-top: 1px solid rgba($text, 0.06);
+  color: $neutral-600;
+  font-size: 15px;
+
+  &__inner {
+    @include page;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-6;
+    justify-content: space-between;
+  }
+}

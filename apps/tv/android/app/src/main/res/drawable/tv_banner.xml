@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320×180 is the shape Android asks a television app for. Drawn rather than
+     shipped as a PNG so it stays crisp at any density. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#161826"
+                android:endColor="#2B2741"
+                android:angle="315"/>
+        </shape>
+    </item>
+    <item
+        android:gravity="center"
+        android:width="96dp"
+        android:height="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#9184D9"/>
+            <corners android:radius="2dp"/>
+        </shape>
+    </item>
+</layer-list>

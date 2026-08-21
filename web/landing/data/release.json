@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "versionCode": 1,
+  "file": "kinostrain-launcher.apk",
+  "bytes": 50953198,
+  "size": "48.6 МБ",
+  "sha256": "68fe0bdd1e9dd2368cea9654c9d7dd7be31bfee125fc76a49038fd5288e28735",
+  "minAndroid": "7.0 (API 24)",
+  "abis": "arm64-v8a · armeabi-v7a · x86_64"
+}
